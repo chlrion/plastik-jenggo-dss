@@ -1,0 +1,112 @@
+
+{% extends "base.html" %}
+{% block title %}Dashboard Owner{% endblock %}
+
+{% block content %}
+
+<header class="page-header">
+    <div>
+        <h1>Dashboard Owner</h1>
+        <p>Ringkasan hasil prediksi dan rekomendasi pre-packing.</p>
+    </div>
+</header>
+
+<div id="owner-empty" class="empty-state hidden"></div>
+
+<div id="owner-content">
+
+    <section class="summary-grid four">
+        <div class="summary-card">
+            <span>Model Digunakan</span>
+            <strong id="owner-model">-</strong>
+        </div>
+
+        <div class="summary-card">
+            <span>Jumlah Produk Diprediksi</span>
+            <strong id="owner-count">-</strong>
+        </div>
+
+        <div class="summary-card">
+            <span>Periode Data</span>
+            <strong id="owner-period">-</strong>
+        </div>
+
+        <div class="summary-card">
+            <span>Tanggal Prediksi</span>
+            <strong id="owner-pred-date">-</strong>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="section-title">
+            <h2>Grafik Histori & Prediksi</h2>
+        </div>
+
+        <div class="filters four">
+            <label>
+                Produk
+                <select id="owner-product"></select>
+            </label>
+
+            <label>
+                Variasi
+                <select id="owner-variation"></select>
+            </label>
+
+            <label>
+                Tanggal Awal
+                <input id="owner-start" type="date">
+            </label>
+
+            <label>
+                Tanggal Akhir
+                <input id="owner-end" type="date">
+            </label>
+        </div>
+
+        <div class="chart-box">
+            <canvas id="owner-chart"></canvas>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="section-title">
+            <h2>Prioritas Packing (Top 5)</h2>
+
+            <label>
+                Tanggal rekomendasi
+                <select id="owner-priority-date"></select>
+            </label>
+        </div>
+
+        <p class="muted">Sumber pemakaian: <b>Aktual manual</b> jika sudah diinput pada halaman Prediksi Produk; selain itu <b>Prediksi (fallback)</b>. Sisa stok adalah simulasi, bukan hasil penghitungan fisik gudang.</p>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Prioritas</th>
+                        <th>Nama Produk</th>
+                        <th>Nama Variasi</th>
+                        <th>Prediksi Penjualan</th>
+                        <th>Pemakaian Stok</th>
+                        <th>Sumber Pemakaian</th>
+                        <th>Saran Pre-Packing</th>
+                        <th>Sisa Stok Simulasi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="owner-priority-body"></tbody>
+            </table>
+        </div>
+
+        <div class="card-footer">
+            <a class="btn primary" href="/prediction">
+                Kelola Stok, Aktual &amp; Prediksi
+            </a>
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}

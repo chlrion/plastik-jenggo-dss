@@ -1,0 +1,120 @@
+
+{% extends "base.html" %}
+{% block title %}Dashboard Penelitian{% endblock %}
+
+{% block content %}
+
+<header class="page-header">
+    <div>
+        <h1>Dashboard Penelitian</h1>
+        <p>Informasi teknis pemodelan dan evaluasi XGBoost dan Random Forest.</p>
+    </div>
+</header>
+
+<div id="research-empty" class="empty-state hidden"></div>
+
+<div id="research-content">
+
+    <section class="summary-grid three">
+        <div class="summary-card">
+            <span>Periode Training</span>
+            <strong id="research-train-period">-</strong>
+        </div>
+
+        <div class="summary-card">
+            <span>Periode Testing</span>
+            <strong id="research-test-period">-</strong>
+        </div>
+
+        <div class="summary-card">
+            <span>Model Terpilih</span>
+            <strong id="research-model">-</strong>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="section-title">
+            <h2>Perbandingan Model</h2>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>MAE</th>
+                        <th>RMSE</th>
+                        <th>R²</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="evaluation-body"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="section-title">
+            <h2>Aktual vs Prediksi</h2>
+
+            <label>
+                Tanggal Testing
+                <select id="research-testing-date">
+                    <option value="">Seluruh bulan testing</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="filters four">
+            <label>
+                Model
+                <select id="research-chart-model">
+                    <option>XGBoost</option>
+                    <option>Random Forest</option>
+                </select>
+            </label>
+
+            <label>
+                Produk
+                <select id="research-product"></select>
+            </label>
+
+            <label>
+                Variasi
+                <select id="research-variation"></select>
+            </label>
+
+            <label>
+                Rentang
+                <input id="research-start" type="date">
+                <input id="research-end" type="date">
+            </label>
+        </div>
+
+        <div class="chart-box">
+            <canvas id="testing-chart"></canvas>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="section-title">
+            <h2>Feature Importance</h2>
+
+            <label>
+                Model
+                <select id="fi-model">
+                    <option>XGBoost</option>
+                    <option>Random Forest</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="chart-box">
+            <canvas id="fi-chart"></canvas>
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}

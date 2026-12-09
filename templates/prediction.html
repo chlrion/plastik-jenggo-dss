@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Prediksi Produk{% endblock %}
+{% block content %}
+<header class="page-header"><div><h1>Prediksi Produk</h1><p>Prediksi 7 hari dan simulasi keputusan pre-packing berdasarkan stok awal.</p></div></header>
+<div id="prediction-empty" class="empty-state hidden"></div>
+<div id="prediction-content">
+  <section class="summary-grid three">
+    <div class="summary-card"><span>Periode Data</span><strong id="pred-period">-</strong></div>
+    <div class="summary-card"><span>Model Digunakan</span><strong id="pred-model">-</strong></div>
+    <div class="summary-card"><span>Jumlah Produk</span><strong id="pred-count">-</strong></div>
+  </section>
+  <section class="card">
+    <div class="section-title"><h2>1. Stok awal untuk simulasi DSS</h2><span id="stok-asof" class="badge">-</span></div>
+    <p class="muted">Isi stok nyata yang diketahui pada tanggal akhir data. <b>Stok siap jual</b> dalam pack dan <b>stok los pack</b> dalam kg. Berat pack per variasi dapat dikoreksi. Kosong = belum diketahui; 0 = benar-benar tidak ada stok. Simpan ulang stok saat periode data berubah.</p>
+    <div class="table-wrap"><table><thead><tr><th>Produk</th><th>Variasi</th><th>Stok siap jual (pack)</th><th>Stok belum dikemas (kg)</th><th>Berat / pack (gram)</th></tr></thead><tbody id="stok-body"></tbody></table></div>
+    <div class="action-row"><button class="btn secondary" id="stok-ready-zero" type="button">Isi 0 untuk semua stok siap jual</button><button class="btn primary" id="stok-save" type="button">Simpan Stok Awal &amp; Hitung Ulang DSS</button><span class="muted" id="stok-feedback"></span></div>
+  </section>
+  <section class="card" id="actual-manual-section">
+    <div class="section-title"><h2>2. Penjualan aktual harian (opsional)</h2><span class="badge history">Aktual manual / prediksi jika kosong</span></div>
+    <p class="muted">Pilih satu produk-variasi untuk mengisi total pack yang benar-benar terjual pada tanggal terkait. <b>Kosong = menggunakan prediksi</b>, sedangkan <b>0 = aktual nol penjualan</b>. Data ini hanya mengubah simulasi stok DSS; tidak masuk ke training/testing model.</p>
+    <div class="filters three">
+      <label>Produk<select id="actual-product"></select></label>
+      <label>Variasi<select id="actual-variation"></select></label>
+      <div><p class="muted" id="actual-feedback">Belum ada input aktual.</p></div>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Prediksi ML (pack)</th><th>Penjualan aktual (pack, opsional)</th><th>Sumber perhitungan</th></tr></thead><tbody id="actual-body"></tbody></table></div>
+    <div class="action-row"><button id="actual-save" type="button" class="btn primary">Simpan Aktual &amp; Hitung Ulang DSS</button><button id="actual-clear" type="button" class="btn secondary">Kosongkan Isian Variasi Ini</button></div>
+    <p class="muted">Contoh: tanggal 1 dan 2 diisi aktual, tanggal 3–7 kosong. Untuk melihat tanggal 5, saldo tanggal 1–4 otomatis memakai aktual jika tersedia; hari tanpa aktual memakai prediksi. Semua saldo tetap merupakan <b>simulasi</b> dengan asumsi saran pre-packing dijalankan.</p>
+  </section>
+  <section class="card">
+    <div class="filters three">
+      <label>Tanggal Prediksi<select id="pred-date"></select></label>
+      <label>Produk<select id="pred-product"><option value="">Semua Produk</option></select></label>
+      <label>Variasi<select id="pred-variation"><option value="">Semua Variasi</option></select></label>
+    </div>
+    <div class="section-title"><h2>3. Rekomendasi harian (proyeksi berantai)</h2><span id="pred-badge" class="badge">-</span></div>
+    <p class="muted" id="pred-explanation">H+2 memakai proyeksi sisa stok H+1, bukan penjualan aktual masa depan. Pembulatan ke atas digunakan karena jumlah pack harus bulat.</p>
+    <div class="table-wrap"><table><thead><tr><th>Prioritas</th><th>Tanggal</th><th>Produk</th><th>Variasi</th><th>Prediksi ML</th><th>Pemakaian stok</th><th>Sumber</th><th>Safety Stock</th><th>Stok awal simulasi</th><th>Pre-packing tambahan</th><th>Sisa stok simulasi</th><th>Kekurangan</th></tr></thead><tbody id="prediction-body"></tbody></table></div>
+  </section>
+</div>
+{% endblock %}

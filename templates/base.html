@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}DSS Plastik Jenggo{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/style.css?v=dss-actual-manual-20261202-v2">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body data-page="{{ page }}">
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">▦</div><div><strong>Toko Plastik Jenggo</strong><span>Sistem Prediksi Produk</span></div></div>
+    <nav>
+      <a href="/input" class="nav-item {% if page=='input' %}active{% endif %}">⌑ <span>Input Data</span></a>
+      <a href="/owner" class="nav-item {% if page=='owner' %}active{% endif %}">⌂ <span>Dashboard Owner</span></a>
+      <a href="/research" class="nav-item {% if page=='research' %}active{% endif %}">◫ <span>Dashboard Penelitian</span></a>
+      <a href="/prediction" class="nav-item {% if page=='prediction' %}active{% endif %}">▥ <span>Prediksi Produk</span></a>
+    </nav>
+  </aside>
+  <main class="main-content">
+    <div id="global-state" class="state-banner hidden"></div>
+    {% block content %}{% endblock %}
+  </main>
+</div>
+<div id="confirm-modal" class="modal hidden"><div class="modal-card"><h3 id="confirm-title">Konfirmasi</h3><p id="confirm-message"></p><div class="modal-actions"><button class="btn secondary" id="confirm-cancel">Batal</button><button class="btn danger" id="confirm-ok">Lanjutkan</button></div></div></div>
+<script src="/static/js/app.js?v=dss-actual-manual-20261202-v2"></script>
+</body>
+</html>
